@@ -158,8 +158,12 @@ body.concept-page {
 .concept-menu nav span { color: var(--concept-copper); font: 15px/1 Georgia, serif; }
 .concept-menu nav strong { font-family: var(--concept-display); font-size: clamp(27px, 2.5vw, 42px); font-weight: 650; }
 .concept-menu nav small { opacity: .55; }
-.concept-menu footer { display: flex; justify-content: space-between; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.2); font-size: 12px; letter-spacing: .08em; }
+.concept-menu footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.2); font-size: 12px; letter-spacing: .08em; }
 .concept-menu footer p:first-child { font-family: Georgia, serif; color: var(--concept-copper); }
+.concept-menu-utilities { display: flex; gap: 22px; color: rgba(255,255,255,.72); }
+.concept-menu-utilities a { min-height: 36px; display: flex; align-items: center; border-bottom: 1px solid transparent; }
+.concept-menu-utilities a:hover,
+.concept-menu-utilities a:focus-visible { color: #fff; border-bottom-color: currentColor; }
 body.has-concept-menu { overflow: hidden; }
 
 .concept-kicker,
@@ -225,6 +229,16 @@ body.has-concept-menu { overflow: hidden; }
 .concept-hero blockquote cite { display: block; margin-top: 9px; color: rgba(246,241,231,.42); font-size: 11px; font-style: normal; }
 .concept-enter { width: 184px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; margin: 28px 0 0 clamp(70px, 12vw, 205px); padding: 0 18px; color: #fff; background: var(--concept-red); font-weight: 700; }
 .concept-enter i { padding-left: 17px; border-left: 1px solid rgba(255,255,255,.28); font-style: normal; }
+.concept-hero-access { display: flex; align-items: flex-end; gap: 24px; margin: 28px 0 0 clamp(70px, 12vw, 205px); }
+.concept-hero-access .concept-enter { flex: 0 0 184px; margin: 0; }
+.concept-hero-access > a:last-child { min-height: 44px; display: flex; align-items: center; color: rgba(255,255,255,.52); border-bottom: 1px solid rgba(255,255,255,.18); font-size: 11px; }
+.concept-hero-access > a:last-child:hover,
+.concept-hero-access > a:last-child:focus-visible { color: var(--concept-white); border-bottom-color: var(--concept-red-bright); }
+.concept-hero-facts { width: min(520px, 44vw); display: grid; grid-template-columns: repeat(3, 1fr); margin: 24px 0 0 clamp(70px, 12vw, 205px); border-top: 1px solid rgba(255,255,255,.13); }
+.concept-hero-facts div { padding: 13px 16px 0 0; }
+.concept-hero-facts div + div { padding-left: 16px; border-left: 1px solid rgba(255,255,255,.1); }
+.concept-hero-facts dt { color: rgba(255,255,255,.34); font-size: 9px; letter-spacing: .16em; }
+.concept-hero-facts dd { margin-top: 2px; color: var(--concept-copper); font: 18px/1.4 Georgia, var(--concept-display), serif; }
 
 .concept-portrait {
     position: absolute;
@@ -292,6 +306,7 @@ body.has-concept-menu { overflow: hidden; }
     grid-template-columns: minmax(330px, .62fr) minmax(480px, 1fr) minmax(250px, .48fr);
     gap: clamp(40px, 5vw, 90px);
     align-items: start;
+    overflow: hidden;
     padding: 150px max(5vw, calc((100vw - var(--concept-width)) / 2));
     color: var(--concept-white);
     background: #151817;
@@ -312,10 +327,14 @@ body.has-concept-menu { overflow: hidden; }
 .concept-route article > span { margin-left: 12px; color: rgba(255,255,255,.45); font-size: 11px; letter-spacing: .18em; }
 .concept-route h3 { margin-top: 26px; font-family: var(--concept-display); font-size: 28px; font-weight: 600; }
 .concept-route p { max-width: 570px; margin-top: 15px; color: rgba(255,255,255,.52); line-height: 1.9; }
-.concept-chronicle-image { position: sticky; top: 132px; margin-top: 118px; border-top: 1px solid rgba(255,255,255,.18); }
-.concept-chronicle-image img { width: 100%; height: auto; display: block; margin-top: 18px; filter: grayscale(1) contrast(1.08); }
-.concept-chronicle-image figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 15px; color: rgba(255,255,255,.48); font-size: 12px; }
-.concept-chronicle-image figcaption span { color: var(--concept-copper); font: 9px/1 Georgia, serif; letter-spacing: .22em; }
+.concept-chronicle-images { position: sticky; top: 114px; display: grid; gap: 30px; margin-top: 90px; }
+.concept-chronicle-images a { display: block; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); }
+.concept-chronicle-images figure { margin: 0; }
+.concept-chronicle-images img { width: 100%; max-height: 330px; display: block; object-fit: contain; object-position: left bottom; filter: grayscale(1) contrast(1.08); transition: filter .3s ease, transform .35s ease; }
+.concept-chronicle-images a:hover img,
+.concept-chronicle-images a:focus-visible img { filter: grayscale(.15) contrast(1.04); transform: translateY(-4px); }
+.concept-chronicle-images figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; color: rgba(255,255,255,.48); font-size: 12px; }
+.concept-chronicle-images figcaption span { color: var(--concept-copper); font: 9px/1 Georgia, serif; letter-spacing: .22em; }
 
 .concept-reading-room {
     position: relative;
@@ -407,6 +426,34 @@ body.has-concept-menu { overflow: hidden; }
 .concept-portals nav strong { font-family: var(--concept-display); font-size: clamp(25px, 2.5vw, 39px); }
 .concept-portals nav em { font-style: normal; opacity: .62; }
 
+.concept-echo {
+    position: relative;
+    min-height: 920px;
+    display: grid;
+    grid-template-columns: minmax(520px, .9fr) minmax(620px, 1.1fr);
+    align-items: center;
+    gap: clamp(50px, 6vw, 90px);
+    overflow: hidden;
+    padding: 140px max(5vw, calc((100vw - var(--concept-width)) / 2));
+    background: var(--concept-paper);
+}
+.concept-echo::before { content: "“"; position: absolute; top: -18vw; left: -3vw; color: rgba(165,31,34,.055); font: 800 min(60vw, 900px)/1 Georgia, serif; }
+.concept-echo > header { position: relative; z-index: 2; }
+.concept-echo h2 { margin-top: 20px; font-family: var(--concept-display); font-size: clamp(46px, 5vw, 78px); font-weight: 500; line-height: 1.25; letter-spacing: -.045em; }
+.concept-echo h2 strong { color: var(--concept-red); font-weight: 800; }
+.concept-echo > header > p:not(.concept-kicker) { max-width: 560px; margin-top: 28px; color: #625d55; line-height: 1.95; }
+.concept-echo > header > a { width: max-content; min-height: 48px; display: flex; align-items: center; gap: 18px; margin-top: 34px; border-bottom: 1px solid var(--concept-red); font-weight: 700; }
+.concept-echo > header > a span { color: var(--concept-red); }
+.concept-echo-board { position: relative; z-index: 2; border-top: 3px solid var(--concept-red); border-bottom: 1px solid rgba(23,24,21,.25); }
+.concept-echo-meta { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 24px; border-bottom: 1px solid rgba(23,24,21,.18); }
+.concept-echo-meta span { color: var(--concept-red); font: 700 10px/1.4 Georgia, serif; letter-spacing: .18em; }
+.concept-echo-meta small { color: #777066; font-size: 11px; }
+.concept-echo-messages article { min-height: 160px; display: grid; grid-template-columns: 1fr 150px; align-items: center; gap: 30px; padding: 28px 24px; border-bottom: 1px solid rgba(23,24,21,.15); }
+.concept-echo-messages article:last-child { border-bottom: 0; }
+.concept-echo-messages article p { font-family: var(--concept-display); font-size: clamp(20px, 2vw, 29px); line-height: 1.65; }
+.concept-echo-messages article footer { display: flex; flex-direction: column; gap: 5px; color: #777066; font-size: 11px; text-align: right; }
+.concept-echo-messages article footer span { color: var(--concept-red); font-weight: 700; }
+
 .concept-footer { position: relative; min-height: 78svh; display: grid; place-items: center; overflow: hidden; padding: 120px 5vw; color: var(--concept-white); background: var(--concept-black); text-align: center; }
 .concept-footer > div { position: relative; z-index: 2; }
 .concept-footer p { color: var(--concept-copper); font-size: 11px; font-weight: 700; letter-spacing: .26em; }
@@ -417,17 +464,23 @@ body.has-concept-menu { overflow: hidden; }
 .concept-js [data-concept-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.75,.25,1); }
 .concept-js [data-concept-reveal].is-visible { opacity: 1; transform: none; }
 
+@media (max-width: 1280px) {
+    .concept-echo { grid-template-columns: 1fr; }
+    .concept-echo > header { max-width: 760px; }
+}
+
 @media (max-width: 1120px) {
     .concept-hero-copy { width: calc(100% - 64px); }
     .concept-portrait { right: -11vw; width: 65vw; opacity: .78; }
     .concept-hero h1 { width: 76vw; }
     .concept-threshold { grid-template-columns: 1fr 1fr; padding-inline: 40px; gap: 54px; }
     .concept-chronicle { grid-template-columns: .75fr 1.25fr; padding-inline: 40px; }
-    .concept-chronicle-image { display: none; }
+    .concept-chronicle-images { display: none; }
     .concept-network { grid-template-columns: 1fr; padding-inline: 40px; }
     .concept-network > header { max-width: 760px; }
     .concept-network-map { width: min(100%, 820px); justify-self: center; }
     .concept-portals { padding-inline: 40px; }
+    .concept-echo { grid-template-columns: 1fr; padding-inline: 40px; }
 }
 
 @media (max-width: 760px) {
@@ -446,6 +499,7 @@ body.has-concept-menu { overflow: hidden; }
     .concept-menu nav strong { font-size: 25px; }
     .concept-menu nav small { grid-column: 2; font-size: 12px; }
     .concept-menu footer { align-items: flex-start; flex-direction: column; gap: 6px; }
+    .concept-menu-utilities { width: 100%; justify-content: space-between; gap: 12px; margin: 5px 0; }
 
     .concept-hero { min-height: 100svh; align-items: end; padding-bottom: 44px; }
     .concept-hero::before { top: 64px; mask-image: linear-gradient(to bottom, #000, transparent); }
@@ -459,7 +513,10 @@ body.has-concept-menu { overflow: hidden; }
     .concept-hero h1 em { margin: 4px 0 0 14vw; font-size: clamp(104px, 35vw, 146px); }
     .concept-hero blockquote { width: 76%; margin: 26px 0 0; padding-left: 15px; }
     .concept-hero blockquote p { font-size: 15px; }
-    .concept-enter { width: 164px; min-height: 50px; margin: 22px 0 0; }
+    .concept-hero-access { margin: 22px 0 0; }
+    .concept-hero-access .concept-enter { flex-basis: 164px; width: 164px; min-height: 50px; }
+    .concept-hero-access > a:last-child,
+    .concept-hero-facts { display: none; }
     .concept-portrait { right: -38%; bottom: 24%; width: 112%; height: 71vh; opacity: .47; }
     .concept-portrait::before,
     .concept-portrait figcaption,
@@ -481,6 +538,10 @@ body.has-concept-menu { overflow: hidden; }
     .concept-route article::before { left: -39px; }
     .concept-route h3 { font-size: 23px; }
     .concept-route p { font-size: 14px; }
+    .concept-chronicle-images { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: -18px; }
+    .concept-chronicle-images a { padding-top: 10px; }
+    .concept-chronicle-images img { height: 210px; max-height: none; object-position: center bottom; }
+    .concept-chronicle-images figcaption { font-size: 10px; }
 
     .concept-reading-room { min-height: auto; padding: 104px 20px 100px; background: var(--concept-paper); }
     .concept-reading-heading h2 { font-size: clamp(42px, 13vw, 58px); }
@@ -514,6 +575,12 @@ body.has-concept-menu { overflow: hidden; }
     .concept-portals nav span { grid-column: 2; grid-row: 1; }
     .concept-portals nav strong { grid-column: 1; grid-row: 1; font-size: 27px; }
     .concept-portals nav em { grid-column: 1 / -1; font-size: 13px; }
+
+    .concept-echo { min-height: auto; grid-template-columns: 1fr; gap: 66px; padding: 104px 20px; }
+    .concept-echo h2 { font-size: clamp(40px, 12vw, 54px); }
+    .concept-echo-meta { min-height: 64px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 3px; padding-inline: 12px; }
+    .concept-echo-messages article { min-height: 0; grid-template-columns: 1fr; gap: 18px; padding: 26px 12px; }
+    .concept-echo-messages article footer { align-items: center; flex-direction: row; justify-content: space-between; text-align: left; }
 
     .concept-footer { min-height: 82svh; padding: 100px 20px; }
     .concept-footer h2 { font-size: clamp(40px, 12vw, 56px); }

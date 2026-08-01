@@ -1,3 +1,5 @@
+import { loadPublicMessages } from './message-service.js';
+
 (() => {
     const root = document.documentElement;
     const body = document.body;
@@ -58,7 +60,7 @@
         revealItems.forEach((item) => revealObserver.observe(item));
     }
 
-    const lightScenes = new Set(['思想入口', '数字阅览桌']);
+    const lightScenes = new Set(['思想入口', '数字阅览桌', '今日回响']);
     const scenes = document.querySelectorAll('[data-scene]');
     if ('IntersectionObserver' in window) {
         const sceneObserver = new IntersectionObserver((entries) => {
@@ -145,4 +147,42 @@
         });
         network.addEventListener('pointerleave', resetNetwork);
     }
+
+    const initializeMessages = async () => {
+        const container = document.querySelector('[data-concept-messages]');
+        const source = document.querySelector('[data-concept-message-source]');
+        if (!container) return;
+        try {
+            const result = await loadPublicMessages(1, 3);
+            const messages = result.data.filter((message) => String(message.content ?? '').trim());
+            if (!messages.length) {
+                if (source) source.textContent = '暂无审核留言 · 展馆导语';
+                return;
+            }
+            const cards = messages.map((message) => {
+                const article = document.createElement('article');
+                const content = document.createElement('p');
+                const footer = document.createElement('footer');
+                const author = document.createElement('span');
+                const time = document.createElement('time');
+                const date = new Date(message.created_at);
+                content.textContent = `“${String(message.content).trim()}”`;
+                author.textContent = String(message.nickname ?? '访客').trim() || '访客';
+                if (Number.isNaN(date.getTime())) {
+                    time.textContent = '近期';
+                } else {
+                    time.dateTime = date.toISOString();
+                    time.textContent = new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numeric' }).format(date);
+                }
+                footer.append(author, time);
+                article.append(content, footer);
+                return article;
+            });
+            container.replaceChildren(...cards);
+            if (source) source.textContent = `来自 ${result.count} 条审核留言`;
+        } catch (error) {
+            if (source) source.textContent = '留言暂不可用 · 展馆导语';
+        }
+    };
+    initializeMessages();
 })();

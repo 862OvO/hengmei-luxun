@@ -23,7 +23,8 @@
             <b data-scene-label>序章</b>
         </p>
         <div class="concept-header-actions">
-            <a href="index.html">返回现行首页</a>
+            <a href="search.html">全馆检索</a>
+            <a href="index.html">现行首页</a>
             <button type="button" data-menu-open aria-expanded="false" aria-controls="concept-menu">
                 <span>展馆目录</span><i aria-hidden="true"></i>
             </button>
@@ -46,7 +47,15 @@
             <a href="articles.html"><span>06</span><strong>作品赏析</strong><small>从问题、证据与争议进入文本</small></a>
             <a href="gallery.html"><span>07</span><strong>历史影像</strong><small>在数字暗房中核看人物与现场</small></a>
         </nav>
-        <footer><p>1881—1936</p><p>文字不是遗物，阅读仍在发生。</p></footer>
+        <footer>
+            <p>1881—1936</p>
+            <div class="concept-menu-utilities">
+                <a href="search.html">全馆检索</a>
+                <a href="profile.html">个人中心</a>
+                <a href="favorites.html">我的收藏</a>
+            </div>
+            <p>文字不是遗物，阅读仍在发生。</p>
+        </footer>
     </aside>
 
     <main id="concept-main">
@@ -65,7 +74,15 @@
                     <p>“无穷的远方，无数的人们，都和我有关。”</p>
                     <cite>《这也是生活》，1936年</cite>
                 </blockquote>
-                <a class="concept-enter" href="#threshold"><span>进入现场</span><i aria-hidden="true">↓</i></a>
+                <div class="concept-hero-access">
+                    <a class="concept-enter" href="#threshold"><span>进入现场</span><i aria-hidden="true">↓</i></a>
+                    <a href="detail.html?type=gallery&amp;id=luxun-portrait-1930">核看肖像档案 ↗</a>
+                </div>
+                <dl class="concept-hero-facts" aria-label="展馆内容概览">
+                    <div><dt>生平跨度</dt><dd>55 年</dd></div>
+                    <div><dt>代表作品</dt><dd>6 部</dd></div>
+                    <div><dt>影像档案</dt><dd>18 份</dd></div>
+                </dl>
             </div>
 
             <figure class="concept-portrait" data-portrait data-concept-reveal>
@@ -138,10 +155,20 @@
                 </article>
             </div>
 
-            <figure class="concept-chronicle-image" data-concept-reveal>
-                <img src="assets/images/biography/03-young-lu-xun-1903.jpg" alt="1903年日本留学时期的青年鲁迅" width="295" height="385" loading="lazy" decoding="async">
-                <figcaption><span>ARCHIVE 1903</span>断发后的青年鲁迅</figcaption>
-            </figure>
+            <aside class="concept-chronicle-images" data-concept-reveal aria-label="相关历史影像">
+                <a href="detail.html?type=gallery&amp;id=young-luxun-1903">
+                    <figure>
+                        <img src="assets/images/biography/03-young-lu-xun-1903.jpg" alt="1903年日本留学时期的青年鲁迅" width="295" height="385" loading="lazy" decoding="async">
+                        <figcaption><span>ARCHIVE 1903</span>断发后的青年鲁迅</figcaption>
+                    </figure>
+                </a>
+                <a href="detail.html?type=gallery&amp;id=luxun-study-1928">
+                    <figure>
+                        <img src="assets/images/gallery/13-luxun-study-1928.jpg" alt="1928年鲁迅在书桌前工作的影像" width="1183" height="662" loading="lazy" decoding="async">
+                        <figcaption><span>ARCHIVE 1928</span>书桌前的写作现场</figcaption>
+                    </figure>
+                </a>
+            </aside>
         </section>
 
         <section class="concept-reading-room" data-scene="数字阅览桌" data-scene-index="04" aria-labelledby="reading-room-title">
@@ -216,7 +243,28 @@
             </nav>
         </section>
 
-        <footer class="concept-footer" data-scene="尾声" data-scene-index="07">
+        <section class="concept-echo" data-scene="今日回响" data-scene-index="07" aria-labelledby="concept-echo-title">
+            <header data-concept-reveal>
+                <p class="concept-kicker">THE EXHIBITION REMAINS OPEN</p>
+                <h2 id="concept-echo-title">历史留下文字。<br><strong>今天留下回应。</strong></h2>
+                <p>展览不是替观众完成判断，而是邀请每个人把问题带回当下。经过审核的访客留言，会成为这座数字展馆持续生长的一部分。</p>
+                <a href="messages.html">写下你的回响 <span>↗</span></a>
+            </header>
+            <div class="concept-echo-board" data-concept-reveal>
+                <div class="concept-echo-meta">
+                    <span>VISITOR VOICES / LIVE ARCHIVE</span>
+                    <small data-concept-message-source>正在读取审核留言</small>
+                </div>
+                <div class="concept-echo-messages" data-concept-messages aria-live="polite">
+                    <article>
+                        <p>“真正的阅读，不只是记住一句话，而是愿意回到它所面对的现实。”</p>
+                        <footer><span>展馆导语</span><time>今日</time></footer>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <footer class="concept-footer" data-scene="尾声" data-scene-index="08">
             <div data-concept-reveal>
                 <p>横眉·鲁迅文化数字展馆</p>
                 <h2>阅读不是纪念的终点，<br>而是判断的开始。</h2>
@@ -226,6 +274,7 @@
         </footer>
     </main>
 
-    <script src="assets/js/concept-home.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
+    <script type="module" src="assets/js/concept-home.js"></script>
 </body>
 </html>
