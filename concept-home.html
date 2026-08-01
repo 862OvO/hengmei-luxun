@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="横眉·鲁迅文化数字展馆首页视觉重构原型。">
+    <meta name="theme-color" content="#10100f">
+    <title>横眉·首页视觉重构原型</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/concept-home.css">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body class="concept-page">
+    <a class="concept-skip" href="#concept-main">跳到展览正文</a>
+
+    <header class="concept-header" data-concept-header>
+        <a class="concept-brand" href="concept-home.html" aria-label="横眉首页概念原型">
+            <span aria-hidden="true">横</span>
+            <strong>横眉</strong>
+        </a>
+        <p class="concept-location" aria-live="polite">
+            <span>01</span>
+            <b data-scene-label>序章</b>
+        </p>
+        <div class="concept-header-actions">
+            <a href="index.html">返回现行首页</a>
+            <button type="button" data-menu-open aria-expanded="false" aria-controls="concept-menu">
+                <span>展馆目录</span><i aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="concept-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+    <aside class="concept-menu" id="concept-menu" data-menu aria-hidden="true" inert>
+        <div class="concept-menu-top">
+            <p><span>HENGMEI</span> DIGITAL MUSEUM</p>
+            <button type="button" data-menu-close aria-label="关闭展馆目录">关闭 <i aria-hidden="true">×</i></button>
+        </div>
+        <nav aria-label="展馆目录">
+            <a href="biography.html"><span>01</span><strong>鲁迅生平</strong><small>沿六座城市，重走一个人的道路</small></a>
+            <a href="works.html"><span>02</span><strong>代表作品</strong><small>进入装帧、文本与时代的阅览桌</small></a>
+            <a href="relations.html"><span>03</span><strong>人物关系</strong><small>观察十二个人物构成的交往网络</small></a>
+            <a href="quotes.html"><span>04</span><strong>经典语录</strong><small>把熟悉的话重新放回原文</small></a>
+            <a href="history.html"><span>05</span><strong>时代背景</strong><small>让历史与写作在同一坐标上推进</small></a>
+            <a href="articles.html"><span>06</span><strong>作品赏析</strong><small>从问题、证据与争议进入文本</small></a>
+            <a href="gallery.html"><span>07</span><strong>历史影像</strong><small>在数字暗房中核看人物与现场</small></a>
+        </nav>
+        <footer><p>1881—1936</p><p>文字不是遗物，阅读仍在发生。</p></footer>
+    </aside>
+
+    <main id="concept-main">
+        <section class="concept-hero" data-scene="序章" data-scene-index="01" aria-labelledby="concept-title">
+            <div class="concept-hero-texture" aria-hidden="true"></div>
+            <p class="concept-hero-rail" aria-hidden="true">LU XUN / 1881—1936 / WRITING AGAINST SILENCE</p>
+
+            <div class="concept-hero-copy" data-concept-reveal>
+                <p class="concept-eyebrow"><span>数字展馆 · 重构原型</span><b>PROLOGUE 01</b></p>
+                <h1 id="concept-title">
+                    <span>不是回望一个名字，</span>
+                    <strong>而是重新面对</strong>
+                    <em>鲁迅</em>
+                </h1>
+                <blockquote>
+                    <p>“无穷的远方，无数的人们，都和我有关。”</p>
+                    <cite>《这也是生活》，1936年</cite>
+                </blockquote>
+                <a class="concept-enter" href="#threshold"><span>进入现场</span><i aria-hidden="true">↓</i></a>
+            </div>
+
+            <figure class="concept-portrait" data-portrait data-concept-reveal>
+                <div class="concept-portrait-light" aria-hidden="true"></div>
+                <img
+                    src="assets/images/biography/09-lu-xun-1930.jpg"
+                    alt="1930年的鲁迅半身肖像"
+                    width="1920"
+                    height="2563"
+                    decoding="async"
+                    fetchpriority="high"
+                >
+                <img
+                    class="concept-signature"
+                    src="assets/images/gallery/17-luxun-signature.png"
+                    alt=""
+                    width="1200"
+                    height="748"
+                    aria-hidden="true"
+                >
+                <figcaption>鲁迅，1930年 · 公有领域影像</figcaption>
+            </figure>
+
+            <div class="concept-hero-year" aria-hidden="true"><span>19</span><span>30</span></div>
+            <div class="concept-hero-stamp" aria-hidden="true">横眉<br>冷对</div>
+        </section>
+
+        <section class="concept-threshold" id="threshold" data-scene="思想入口" data-scene-index="02" aria-labelledby="threshold-title">
+            <div class="concept-threshold-word" aria-hidden="true">醒</div>
+            <div class="concept-threshold-copy" data-concept-reveal>
+                <p class="concept-kicker">A VOICE THAT REFUSES TO BE DECORATION</p>
+                <h2 id="threshold-title">他的文字从不负责<br><strong>装点太平。</strong></h2>
+                <p>它切开习以为常的表面，也把每一个阅读者重新放回自己的时代。这里不把鲁迅做成静止的纪念像，而让人物、作品与历史继续发生关系。</p>
+            </div>
+            <ol class="concept-threshold-index" data-concept-reveal>
+                <li><span>1881</span><strong>一个人的道路</strong><a href="biography.html">进入生平</a></li>
+                <li><span>1918</span><strong>一声划破沉默的呐喊</strong><a href="works.html">进入作品</a></li>
+                <li><span>1936</span><strong>仍未结束的精神现场</strong><a href="quotes.html">进入文字</a></li>
+            </ol>
+        </section>
+
+        <section class="concept-chronicle" data-scene="时空走廊" data-scene-index="03" aria-labelledby="chronicle-title">
+            <header data-concept-reveal>
+                <p class="concept-kicker">LIFE / CITY / HISTORY</p>
+                <h2 id="chronicle-title">六座城市，<br>一条不断改变方向的路</h2>
+                <a href="biography.html">进入完整生平长卷 <span>↗</span></a>
+            </header>
+
+            <div class="concept-route" data-route>
+                <div class="concept-route-line" aria-hidden="true"><span data-route-progress></span></div>
+                <article class="is-active" data-route-node="绍兴">
+                    <time datetime="1881">1881</time><span>绍兴</span>
+                    <h3>从百草园与三味书屋出发</h3>
+                    <p>童年、家道与乡土经验，成为此后不断返回的记忆底片。</p>
+                </article>
+                <article data-route-node="仙台">
+                    <time datetime="1904">1904</time><span>仙台</span>
+                    <h3>在医学与文学之间转向</h3>
+                    <p>从改变身体转向唤醒精神，选择由此改变。</p>
+                </article>
+                <article data-route-node="北京">
+                    <time datetime="1918">1918</time><span>北京</span>
+                    <h3>《狂人日记》发出第一声呐喊</h3>
+                    <p>白话小说、启蒙论争与现代文学在这里交汇。</p>
+                </article>
+                <article data-route-node="上海">
+                    <time datetime="1927">1927</time><span>上海</span>
+                    <h3>在围攻与协作中继续写作</h3>
+                    <p>翻译、论战、木刻与青年扶植共同进入最后十年。</p>
+                </article>
+            </div>
+
+            <figure class="concept-chronicle-image" data-concept-reveal>
+                <img src="assets/images/biography/03-young-lu-xun-1903.jpg" alt="1903年日本留学时期的青年鲁迅" width="295" height="385" loading="lazy" decoding="async">
+                <figcaption><span>ARCHIVE 1903</span>断发后的青年鲁迅</figcaption>
+            </figure>
+        </section>
+
+        <section class="concept-reading-room" data-scene="数字阅览桌" data-scene-index="04" aria-labelledby="reading-room-title">
+            <div class="concept-reading-heading" data-concept-reveal>
+                <p class="concept-kicker">SELECTED WORKS / READING TABLE</p>
+                <h2 id="reading-room-title">不要只记住书名。<br><strong>翻开它。</strong></h2>
+                <p>作品不是陈列在玻璃后的纪念物。封面、年代、体裁和问题共同组成阅读入口。</p>
+            </div>
+
+            <div class="concept-books" data-concept-reveal>
+                <a href="detail.html?type=works&amp;id=kuangren-riji" style="--book-shift:-8deg">
+                    <img src="assets/images/works/kuangren-riji-cover.webp" alt="《狂人日记》本站原创封面" width="1086" height="1448" loading="lazy" decoding="async">
+                    <span><b>01</b><em>1918 · 小说</em><strong>狂人日记</strong></span>
+                </a>
+                <a href="detail.html?type=works&amp;id=aq-zhengzhuan" style="--book-shift:3deg">
+                    <img src="assets/images/works/a-q-zhengzhuan-cover.webp" alt="《阿Q正传》本站原创封面" width="1086" height="1448" loading="lazy" decoding="async">
+                    <span><b>02</b><em>1921—1922 · 中篇小说</em><strong>阿Q正传</strong></span>
+                </a>
+                <a href="detail.html?type=works&amp;id=yecao" style="--book-shift:8deg">
+                    <img src="assets/images/works/yecao-cover.webp" alt="《野草》本站原创封面" width="1086" height="1448" loading="lazy" decoding="async">
+                    <span><b>03</b><em>1927 · 散文诗集</em><strong>野草</strong></span>
+                </a>
+            </div>
+
+            <div class="concept-reading-actions" data-concept-reveal>
+                <a href="works.html">浏览六部代表作品</a>
+                <a href="articles.html">进入批注式作品赏析</a>
+            </div>
+        </section>
+
+        <section class="concept-network" data-scene="关系星图" data-scene-index="05" aria-labelledby="network-title">
+            <header data-concept-reveal>
+                <p class="concept-kicker">RELATIONSHIPS / TWELVE FILES</p>
+                <h2 id="network-title">没有孤立的思想，<br>只有不断发生的关系。</h2>
+                <p>家人、师长、同人、青年作者与论争对象，共同构成鲁迅写作的现实网络。</p>
+                <a href="relations.html">打开完整关系星图 <span>↗</span></a>
+            </header>
+
+            <div class="concept-network-map" data-network data-concept-reveal>
+                <svg viewBox="0 0 800 600" aria-hidden="true">
+                    <path data-edge="family" d="M400 300 L170 120 M400 300 L130 360 M400 300 L300 510"></path>
+                    <path data-edge="mentor" d="M400 300 L620 100 M400 300 L680 320 M400 300 L540 520"></path>
+                    <path data-edge="peer" d="M400 300 L300 90 M400 300 L670 470 M400 300 L120 500"></path>
+                </svg>
+                <button class="concept-network-center" type="button" data-network-group="all"><span>1881—1936</span><strong>鲁迅</strong><small>关系中心</small></button>
+                <button type="button" class="node node-1" data-network-group="family"><span>家人</span><strong>周作人</strong></button>
+                <button type="button" class="node node-2" data-network-group="family"><span>家人</span><strong>许广平</strong></button>
+                <button type="button" class="node node-3" data-network-group="family"><span>家人</span><strong>周海婴</strong></button>
+                <button type="button" class="node node-4" data-network-group="mentor"><span>师长</span><strong>藤野严九郎</strong></button>
+                <button type="button" class="node node-5" data-network-group="mentor"><span>师长</span><strong>章太炎</strong></button>
+                <button type="button" class="node node-6" data-network-group="mentor"><span>教育</span><strong>蔡元培</strong></button>
+                <button type="button" class="node node-7" data-network-group="peer"><span>同人</span><strong>钱玄同</strong></button>
+                <button type="button" class="node node-8" data-network-group="peer"><span>同人</span><strong>许寿裳</strong></button>
+                <button type="button" class="node node-9" data-network-group="peer"><span>青年</span><strong>萧红</strong></button>
+            </div>
+            <p class="concept-network-status" data-network-status>移动或聚焦人物，观察关系层。</p>
+        </section>
+
+        <section class="concept-portals" data-scene="展馆目录" data-scene-index="06" aria-labelledby="portals-title">
+            <header data-concept-reveal>
+                <p class="concept-kicker">SEVEN WAYS TO ENTER</p>
+                <h2 id="portals-title">从任何一个问题，<br>重新进入鲁迅。</h2>
+            </header>
+            <nav aria-label="专题展馆" data-concept-reveal>
+                <a href="biography.html"><span>01 / LIFE</span><strong>鲁迅生平</strong><em>沿城市与选择阅读一个人的道路</em></a>
+                <a href="works.html"><span>02 / WORKS</span><strong>代表作品</strong><em>从装帧进入仍在发生的文本</em></a>
+                <a href="relations.html"><span>03 / PEOPLE</span><strong>人物关系</strong><em>看见思想背后的交往网络</em></a>
+                <a href="quotes.html"><span>04 / WORDS</span><strong>经典语录</strong><em>核对原文、出处和写作现场</em></a>
+                <a href="history.html"><span>05 / HISTORY</span><strong>时代背景</strong><em>把作品放回真实历史压力</em></a>
+                <a href="articles.html"><span>06 / READING</span><strong>作品赏析</strong><em>沿问题、证据与争议细读</em></a>
+                <a href="gallery.html"><span>07 / IMAGE</span><strong>历史影像</strong><em>进入人物、地点与文献的暗房</em></a>
+            </nav>
+        </section>
+
+        <footer class="concept-footer" data-scene="尾声" data-scene-index="07">
+            <div data-concept-reveal>
+                <p>横眉·鲁迅文化数字展馆</p>
+                <h2>阅读不是纪念的终点，<br>而是判断的开始。</h2>
+                <a href="#concept-main">回到序章 ↑</a>
+            </div>
+            <span aria-hidden="true">横</span>
+        </footer>
+    </main>
+
+    <script src="assets/js/concept-home.js" defer></script>
+</body>
+</html>
