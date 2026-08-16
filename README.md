@@ -3,12 +3,27 @@
 > 《数据技术实训》课程大作业  
 > 项目题目：**鲁迅文化专题网站的设计与开发**
 
+当前稳定版本：[`v1.0.0`](https://github.com/862OvO/hengmei-luxun/tree/v1.0.0)，对应提交 `3d588a9`。
+
 “横眉·鲁迅文化数字展馆”是一个以鲁迅文化为主题的综合型专题网站。项目采用民国文化视觉元素与现代响应式网页布局，围绕鲁迅生平、代表作品、人物关系、经典语录、时代背景、作品赏析和历史影像等内容，构建可浏览、可搜索、可收藏、可留言并具备后台管理能力的数字文化展馆。
 
 ## 在线访问
 
 - 网站地址：<https://hengmei-luxun.vercel.app>
 - GitHub 仓库：<https://github.com/862OvO/hengmei-luxun>
+- 稳定版代码：<https://github.com/862OvO/hengmei-luxun/tree/v1.0.0>
+
+## 稳定版状态
+
+`v1.0.0` 是当前可回退、可对照的生产基线。该版本已经完成以下验收：
+
+- Vercel 生产部署状态为 `Ready`。
+- 首页、全站搜索、注册登录、个人收藏和管理员入口线上验收通过。
+- 桌面端与手机端主要页面完成响应式检查。
+- 自动化测试 `151/151` 通过。
+- 稳定版验收和实验原型验收均可独立运行。
+
+后续视觉美化在 `prototypes/` 或独立设计分支中进行；未经单独验收，不直接覆盖 `main` 稳定版。
 
 ## 项目特点
 
@@ -141,8 +156,9 @@ hengmei-luxun/
 │  ├─ images/              # 本地图片资源
 │  └─ js/                  # 页面逻辑与 Supabase 服务
 ├─ docs/
-│  ├─ screenshots/         # 项目截图
+│  ├─ releases/            # 稳定版发布说明
 │  └─ 项目人工验收检查表.md
+├─ prototypes/             # 稳定版之后的独立设计原型
 ├─ scripts/
 │  ├─ generate-seed-sql.cjs
 │  └─ project-audit.cjs
@@ -202,6 +218,12 @@ assets/js/supabase-client.js
 node scripts/project-audit.cjs
 ```
 
+默认命令只验收当前稳定版。需要继续开发设计原型时，可以同时检查各原型自身的 Vite 根路径和本地资源：
+
+```bash
+node scripts/project-audit.cjs --include-prototypes
+```
+
 当前自动检查范围包括：
 
 - 15 个核心页面。
@@ -217,26 +239,39 @@ node scripts/project-audit.cjs
 docs/项目人工验收检查表.md
 ```
 
-## 当前正式内容
+## 当前正式动态内容
 
 | 内容类型 | 数量 |
 |---|---:|
 | 代表作品 | 6 |
 | 作品赏析 | 6 |
-| 历史影像 | 6 |
-| 合计 | 18 |
+| 历史影像 | 18 |
+| 合计 | 30 |
 
 ## 部署说明
 
 GitHub `main` 分支与 Vercel 项目连接。代码推送后，Vercel 会自动创建新的生产部署。
 
 ```bash
-git add .
+git add -- <本次修改的文件>
 git commit -m "Describe the update"
-git push
+git push origin main
 ```
 
 部署完成后，可在 Vercel 的 Deployments 页面确认状态为 `Ready`。
+
+## 设计原型与后续美化
+
+`prototypes/` 保存稳定版之后的视觉探索。目前的 `literary-darkroom-home` 是基于 Vite 与 React 的“文学暗房”首页原型，源码、素材、构建产物和视觉验收截图均保留在原型目录中。
+
+原型与稳定版遵循以下边界：
+
+- 原型不属于当前 Vercel 生产站点入口。
+- 原型可以独立安装依赖、运行和验收。
+- 视觉方向确认后，先列出与 `v1.0.0` 的差异，再分模块迁移。
+- 每次迁移都需要重新进行桌面端、手机端和线上验收。
+
+详细说明见 [`prototypes/README.md`](prototypes/README.md)。
 
 ## 浏览器兼容性
 
