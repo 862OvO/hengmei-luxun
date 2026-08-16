@@ -73,6 +73,86 @@ function flattenMetadata(value) {
     return String(value);
 }
 
+function cleanSnippetText(value) {
+    return String(value ?? "")
+        .normalize("NFKC")
+        .replace(/\r\n?/g, "\n")
+        .replace(
+            /^\s*\[[^\]]+\]:\s*\S+.*$/gm,
+            " "
+        )
+        .replace(
+            /!\[([^\]]*)\]\([^)]*\)/g,
+            "$1"
+        )
+        .replace(
+            /\[([^\]]+)\]\([^)]*\)/g,
+            "$1"
+        )
+        .replace(/<https?:\/\/[^>]+>/gi, " ")
+        .replace(/https?:\/\/\S+/gi, " ")
+        .replace(
+            /^\s{0,3}#{1,6}\s*/gm,
+            ""
+        )
+        .replace(
+            /^\s{0,3}(?:>\s*|[-*+]\s+|\d+[.)]\s+)/gm,
+            ""
+        )
+        .replace(/[*_~`]+/g, "")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function flattenReadableMetadata(
+    value,
+    key = ""
+) {
+    if (value === null || value === undefined) {
+        return "";
+    }
+
+    if (
+        /(?:^|_)(?:url|href|path)$/i.test(key)
+    ) {
+        return "";
+    }
+
+    if (Array.isArray(value)) {
+        return value
+            .map((item) =>
+                flattenReadableMetadata(item)
+            )
+            .filter(Boolean)
+            .join(" ");
+    }
+
+    if (typeof value === "object") {
+        return Object.entries(value)
+            .map(([nestedKey, nestedValue]) =>
+                flattenReadableMetadata(
+                    nestedValue,
+                    nestedKey
+                )
+            )
+            .filter(Boolean)
+            .join(" ");
+    }
+
+    const text = cleanSnippetText(value);
+
+    if (
+        /(?:https?:\/\/|\.html?(?:\?|$)|(?:^|[?&])type=)/i.test(
+            text
+        )
+    ) {
+        return "";
+    }
+
+    return text;
+}
+
 function cleanPageTitle(title) {
     return String(title ?? "")
         .replace(/｜横眉·鲁迅文化数字展馆.*$/u, "")
@@ -267,22 +347,30 @@ function calculateFieldScore(
 
 function createSnippet(
     record,
-    normalizedFields,
+    _normalizedFields,
     tokens
 ) {
+    const readableMetadata =
+        flattenReadableMetadata(
+            record.metadata
+        );
+
     const candidates = [
-        [record.summary, normalizedFields.summary],
-        [record.body, normalizedFields.body],
-        [
-            flattenMetadata(record.metadata),
-            normalizedFields.metadata
-        ]
-    ];
+        record.summary,
+        record.body,
+        readableMetadata
+    ]
+        .map(cleanSnippetText)
+        .filter(Boolean)
+        .map((sourceText) => [
+            sourceText,
+            normalizeText(sourceText)
+        ]);
 
     let sourceText =
-        record.summary ||
-        record.body ||
-        flattenMetadata(record.metadata) ||
+        cleanSnippetText(record.summary) ||
+        cleanSnippetText(record.body) ||
+        readableMetadata ||
         "";
 
     let normalizedSource =

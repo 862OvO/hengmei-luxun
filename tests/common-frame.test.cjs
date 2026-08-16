@@ -8,6 +8,23 @@ const css = fs.readFileSync(path.join(root, "assets/css/common.css"), "utf8");
 const authState = fs.readFileSync(path.join(root, "assets/js/auth-state.js"), "utf8");
 const commonFrame = fs.readFileSync(path.join(root, "assets/js/common-frame.js"), "utf8");
 const footerLinks = fs.readFileSync(path.join(root, "assets/js/footer-links.js"), "utf8");
+const headerSearch = fs.readFileSync(path.join(root, "assets/js/header-search.js"), "utf8");
+
+const pagesWithSharedHeader = [
+    "admin.html",
+    "articles.html",
+    "biography.html",
+    "detail.html",
+    "favorites.html",
+    "gallery.html",
+    "history.html",
+    "index.html",
+    "messages.html",
+    "quotes.html",
+    "relations.html",
+    "search.html",
+    "works.html"
+];
 
 test("standard pages load the shared interaction frame", () => {
     assert.match(authState, /import "\.\/common-frame\.js"/);
@@ -22,6 +39,34 @@ test("the responsive header uses one desktop row and two compact narrow rows", (
     assert.match(css, /overflow-x:\s*auto/);
     assert.match(css, /scrollbar-width:\s*none/);
     assert.match(css, /\.site-header:not\(\.auth-header\) \.header-tools\s*\{\s*display:\s*contents/);
+});
+
+test("shared headers keep a static search fallback before JavaScript enhancement", () => {
+    for (const page of pagesWithSharedHeader) {
+        const html = fs.readFileSync(
+            path.join(root, page),
+            "utf8"
+        );
+
+        assert.equal(
+            (html.match(/data-header-search-fallback/g) ?? []).length,
+            1,
+            `${page} should keep one search fallback`
+        );
+        assert.match(
+            html,
+            /href="search\.html"[^>]*aria-label="打开全站搜索"/
+        );
+    }
+
+    assert.match(
+        headerSearch,
+        /removeFallbackSearches/
+    );
+    assert.match(
+        headerSearch,
+        /fallback\.remove\(\)/
+    );
 });
 
 test("the shared footer provides the six principal exhibition entrances", () => {

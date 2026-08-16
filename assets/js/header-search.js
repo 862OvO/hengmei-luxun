@@ -277,6 +277,18 @@ function createHeaderSearch() {
     return wrapper;
 }
 
+function removeFallbackSearches(
+    headerTools
+) {
+    headerTools
+        .querySelectorAll(
+            "[data-header-search-fallback]"
+        )
+        .forEach((fallback) => {
+            fallback.remove();
+        });
+}
+
 function initializeHeaderSearch() {
     document
         .querySelectorAll(
@@ -288,6 +300,9 @@ function initializeHeaderSearch() {
                     "[data-header-search]"
                 )
             ) {
+                removeFallbackSearches(
+                    headerTools
+                );
                 return;
             }
 
@@ -307,6 +322,10 @@ function initializeHeaderSearch() {
             } else {
                 headerTools.append(search);
             }
+
+            removeFallbackSearches(
+                headerTools
+            );
         });
 
     document.addEventListener(
