@@ -5,6 +5,14 @@ const {
 } = require("child_process");
 
 const ROOT = process.cwd();
+const PROTOTYPES_ROOT = path.join(
+    ROOT,
+    "prototypes"
+);
+const INCLUDE_PROTOTYPES =
+    process.argv.includes(
+        "--include-prototypes"
+    );
 
 const EXPECTED_PAGES = [
     "index.html",
@@ -83,6 +91,12 @@ const ignoredDirectories = new Set([
     "coverage"
 ]);
 
+if (!INCLUDE_PROTOTYPES) {
+    ignoredDirectories.add(
+        "prototypes"
+    );
+}
+
 function walkFiles(directory) {
     if (!fs.existsSync(directory)) {
         return [];
@@ -130,6 +144,67 @@ function relative(filePath) {
     return path
         .relative(ROOT, filePath)
         .replaceAll("\\", "/");
+}
+
+function getReferenceRoot(htmlFile) {
+    const prototypeRelativePath =
+        path.relative(
+            PROTOTYPES_ROOT,
+            htmlFile
+        );
+
+    if (
+        prototypeRelativePath.startsWith("..") ||
+        path.isAbsolute(
+            prototypeRelativePath
+        )
+    ) {
+        return ROOT;
+    }
+
+    const [prototypeName] =
+        prototypeRelativePath.split(
+            path.sep
+        );
+
+    if (!prototypeName) {
+        return ROOT;
+    }
+
+    return path.join(
+        PROTOTYPES_ROOT,
+        prototypeName
+    );
+}
+
+function resolveRootReference(
+    htmlFile,
+    normalized
+) {
+    const referenceRoot =
+        getReferenceRoot(htmlFile);
+
+    const directTarget = path.join(
+        referenceRoot,
+        normalized.slice(1)
+    );
+
+    if (
+        referenceRoot === ROOT ||
+        fs.existsSync(directTarget)
+    ) {
+        return directTarget;
+    }
+
+    const publicTarget = path.join(
+        referenceRoot,
+        "public",
+        normalized.slice(1)
+    );
+
+    return fs.existsSync(publicTarget)
+        ? publicTarget
+        : directTarget;
 }
 
 function checkExpectedPages() {
@@ -247,9 +322,9 @@ function checkLocalReferences() {
 
             const target =
                 normalized.startsWith("/")
-                    ? path.join(
-                        ROOT,
-                        normalized.slice(1)
+                    ? resolveRootReference(
+                        htmlFile,
+                        normalized
                     )
                     : path.resolve(
                         path.dirname(
@@ -593,6 +668,11 @@ function main() {
     );
     console.log(
         `项目目录：${ROOT}`
+    );
+    console.log(
+        INCLUDE_PROTOTYPES
+            ? "验收范围：稳定版 + prototypes/ 实验原型"
+            : "验收范围：稳定版（prototypes/ 按设计档案保留）"
     );
 
     checkExpectedPages();
